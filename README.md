@@ -1,16 +1,8 @@
-
 # Case Study 2 – Campus Cafeteria Ordering
 
 A simple command-line program for a campus cafeteria. Customers can see the
 menu, order food, use a discount code, and get a receipt.
 
-## How to run
-
-Requires Python 3. No extra libraries needed.
-
-```bash
-python main.py
-```
 
 ## Features
 
@@ -39,8 +31,8 @@ Everything is in `main.py`, split into three sections:
 
 | Section | Contents | Author |
 |---|---|---|
-| Member A | Classes `MenuItem` and `Order` | Member A |
-| Member B | `calculate_total` and discount codes | Member B |
+| Member A | Classes `MenuItem`, `Order`, `Cafeteria` (stores the menu and orders) | Member A |
+| Member B | `is_valid_code`, `calculate_total`, discount codes, and tests | Member B |
 | Member C | Input validation, menu, receipt, `main()` | Member C |
 
 See `CONTRIBUTIONS.md` for details.
