@@ -1,37 +1,99 @@
 # ===== MEMBER A =====
 
 class MenuItem:
+     """Represents a single food or drink item on the cafeteria menu."""
+     
     def __init__(self, item_id, name, price, stock):
         # TODO (A): store item_id, name, price, stock
-        pass
+         if not str(name).strip():
+            raise ValueError("Item name cannot be empty.")
+        if price < 0:
+            raise ValueError("Item price cannot be negative.")
+        if stock < 0:
+            raise ValueError("Initial stock cannot be negative.")
+
+        self.item_id = item_id
+        self.name = str(name).strip()
+        self.price = price
+        self.stock = stock
+
+    def is_available(self, quantity=1):
+        """Checks whether enough stock is available for the requested quantity."""
+        return quantity > 0 and self.stock >= quantity
+
+    def reduce_stock(self, quantity):
+        """Deducts stock when an item is added to a customer's order."""
+        if not self.is_available(quantity):
+            raise ValueError(f"Insufficient stock for '{self.name}' (remaining: {self.stock}).")
+        self.stock -= quantity
 
 
 class Order:
+     """Represents a customer's order containing a list of (MenuItem, quantity) pairs."""
+
     def __init__(self, customer):
         # TODO (A): store customer and items = [] (list of (MenuItem, quantity))
-        pass
+        if not str(customer).strip():
+            raise ValueError("Customer name cannot be empty.")
+
+        self.customer = str(customer).strip()
+        # Use a list of tuples so each ordered item stays paired with its quantity
+        self.items = []
 
     def add_item(self, item, quantity):
         # TODO (A): add (item, quantity) to items and reduce item.stock
-        pass
+        """Adds (item, quantity) to the order and reduces the item's available stock."""
+        if quantity <= 0:
+            raise ValueError("Order quantity must be greater than 0.")
+
+        # Deduct stock first so an out-of-stock error stops the item from being added
+        item.reduce_stock(quantity)
+
+        # Merge quantities if the same item is ordered again to keep the receipt clean
+        for index, (existing_item, existing_qty) in enumerate(self.items):
+            if existing_item.item_id == item.item_id:
+                self.items[index] = (existing_item, existing_qty + quantity)
+                return
+
+        self.items.append((item, quantity))
+
+    def get_total_items(self):
+        """Returns the total number of item units in this order."""
+        total = 0
+        for _, quantity in self.items:
+            total += quantity
+        return total
 
 
 class Cafeteria:
+    """Manages the cafeteria menu and stores completed customer orders."""
+
     def __init__(self, name):
         # TODO (A): store name, menu = [] (list of MenuItem), orders = [] (list of Order)
-        pass
+         self.name = str(name).strip()
+        # Lists allow dynamic growth as new menu items and orders are recorded
+        self.menu = []
+        self.orders = []
 
     def add_menu_item(self, item):
         # TODO (A): add item to menu
-        pass
+         """Adds a new MenuItem object to the cafeteria menu."""
+        if self.find_item(item.item_id) is not None:
+            raise ValueError(f"Menu item ID '{item.item_id}' already exists.")
+        self.menu.append(item)
 
     def find_item(self, item_id):
         # TODO (A): return the item in menu with this item_id, or None
-        pass
+         """Finds and returns the MenuItem matching item_id, or None if not found."""
+        for item in self.menu:
+            if item.item_id == item_id:
+                return item
+        return None
 
     def save_order(self, order):
         # TODO (A): add order to orders
-        pass
+         """Appends a completed Order object to the orders history list."""
+        self.orders.append(order)
 
 
 # ===== MEMBER B =====
