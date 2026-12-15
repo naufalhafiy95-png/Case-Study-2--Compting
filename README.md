@@ -1,4 +1,4 @@
-# Case-Study-2--Compting
+
 # Case Study 2 – Campus Cafeteria Ordering
 
 A simple command-line program for a campus cafeteria. Customers can see the
