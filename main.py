@@ -99,27 +99,98 @@ class Cafeteria:
 # ===== MEMBER B =====
 
 # TODO (B): fill in discount codes, e.g. {"MABA10": 0.10}
-DISCOUNTS = {}
+DISCOUNTS = {
+    "MABA10": 0.10
+}
 
 
 def is_valid_code(code):
     # TODO (B): return True if code is in DISCOUNTS, else False
-    pass
+
+    """Checks whether the discount code is valid."""
+
+    code = str(code).strip().upper()
+
+    return code in DISCOUNTS
 
 
 def calculate_total(order, code):
     # TODO (B): calculate subtotal, discount, total -> return all three
-    pass
+
+    """Calculates subtotal, discount, and final payment."""
+
+    subtotal = 0
+
+    for item, quantity in order.items:
+        subtotal += item.price * quantity
+
+    code = str(code).strip().upper()
+
+    if code:
+        if not is_valid_code(code):
+            raise ValueError("Invalid discount code.")
+
+        discount_rate = DISCOUNTS[code]
+    else:
+        discount_rate = 0
+
+    discount = round(subtotal * discount_rate)
+    total = subtotal - discount
+
+    return subtotal, discount, total
 
 
 def test_is_valid_code():
     # TODO (B): test is_valid_code with assert (valid code, invalid code, empty code)
-    pass
+
+    """Tests valid, invalid, and empty discount codes."""
+
+    assert is_valid_code("MABA10") == True
+    assert is_valid_code("maba10") == True
+    assert is_valid_code("WRONG") == False
+    assert is_valid_code("") == False
+
+    print("is_valid_code tests passed!")
 
 
 def test_calculate_total():
     # TODO (B): test calculate_total with assert (with code, without code, invalid code)
-    pass
+
+    """Tests order calculations with valid, empty, and invalid codes."""
+
+    # Create sample menu items
+    item1 = MenuItem(1, "Mie Ayam", 15000, 10)
+    item2 = MenuItem(2, "Iced Tea", 5000, 10)
+
+    # Create sample order
+    order = Order("Budi")
+
+    order.add_item(item1, 3)
+    order.add_item(item2, 2)
+
+    # Test with discount code
+    subtotal, discount, total = calculate_total(order, "MABA10")
+
+    assert subtotal == 55000
+    assert discount == 5500
+    assert total == 49500
+
+    # Test without discount code
+    subtotal, discount, total = calculate_total(order, "")
+
+    assert subtotal == 55000
+    assert discount == 0
+    assert total == 55000
+
+    # Test invalid discount code
+    try:
+        calculate_total(order, "WRONG")
+        assert False, "Invalid discount code should raise ValueError."
+
+    except ValueError:
+        pass
+
+    print("calculate_total tests passed!")
 
 
 # ===== MEMBER C =====
