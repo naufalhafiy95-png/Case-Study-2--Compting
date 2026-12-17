@@ -118,6 +118,9 @@ TOTAL    : Rp40.500
 
 - **Member A:** Data management and class implementation.
 - **Member B:** Program logic, discount system, calculations, and testing.
-- **Member C:** User interface, input validation, menu selection, and receipt formatting.
+- **Member C:** User interface, input validation, menu selection, and receipt formatting. 
+
+## 11. Demo Video 
+https://drive.google.com/drive/folders/1Vt2zsCxIpI6zdkV-zuy3Zz21R-QC1az0?usp=sharing
 
 For more details, see [CONTRIBUTIONS.md](CONTRIBUTIONS.md).
