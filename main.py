@@ -1,7 +1,7 @@
 # ===== MEMBER A =====
 
 class MenuItem:
-     """Represents a single food or drink item on the cafeteria menu."""
+    """Represents a single food or drink item on the cafeteria menu."""
      
     def __init__(self, item_id, name, price, stock):
         # TODO (A): store item_id, name, price, stock
