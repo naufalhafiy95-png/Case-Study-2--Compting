@@ -14,10 +14,14 @@ The program also manages menu item stock, validates user input, and automaticall
 | Member B | Zahra Anindya | 2606780150 |
 | Member C | Muhammad Naufal Hafiy | 2606779445 |
 
-## 3. GitHub Repository
+## 3. Links
 
-**Repository Link:**  
+**GitHub Repository Link:**  
 https://github.com/naufalhafiy95-png/Case-Study-2--Compting
+
+**Demonstration Video Link:**
+
+https://drive.google.com/file/d/1w5PcKS0Ggi1ViaR1kzm0rc2FN4KYvfzX/view?usp=drive_link
 
 ## 4. Technologies used
 
