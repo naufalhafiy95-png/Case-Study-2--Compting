@@ -300,13 +300,14 @@ def main():
         print("0. Exit")
         choice = get_int("Choose: ", 0, 2)
 
-        if choice == 1:
-            show_menu(cafeteria)
-        elif choice == 2:
-            take_order(cafeteria)
-        else:
-            print("Goodbye!")
-            break
+        match choice:
+            case 1:
+                show_menu(cafeteria)
+            case 2:
+                take_order(cafeteria)
+            case 0:
+                print("Goodbye!")
+                break
 
 
 if __name__ == "__main__":
