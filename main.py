@@ -5,7 +5,7 @@ class MenuItem:
      
     def __init__(self, item_id, name, price, stock):
         # TODO (A): store item_id, name, price, stock
-         if not str(name).strip():
+        if not str(name).strip():
             raise ValueError("Item name cannot be empty.")
         if price < 0:
             raise ValueError("Item price cannot be negative.")
@@ -29,7 +29,7 @@ class MenuItem:
 
 
 class Order:
-     """Represents a customer's order containing a list of (MenuItem, quantity) pairs."""
+    """Represents a customer's order containing a list of (MenuItem, quantity) pairs."""
 
     def __init__(self, customer):
         # TODO (A): store customer and items = [] (list of (MenuItem, quantity))
@@ -70,21 +70,21 @@ class Cafeteria:
 
     def __init__(self, name):
         # TODO (A): store name, menu = [] (list of MenuItem), orders = [] (list of Order)
-         self.name = str(name).strip()
+        self.name = str(name).strip()
         # Lists allow dynamic growth as new menu items and orders are recorded
         self.menu = []
         self.orders = []
 
     def add_menu_item(self, item):
         # TODO (A): add item to menu
-         """Adds a new MenuItem object to the cafeteria menu."""
+        """Adds a new MenuItem object to the cafeteria menu."""
         if self.find_item(item.item_id) is not None:
             raise ValueError(f"Menu item ID '{item.item_id}' already exists.")
         self.menu.append(item)
 
     def find_item(self, item_id):
         # TODO (A): return the item in menu with this item_id, or None
-         """Finds and returns the MenuItem matching item_id, or None if not found."""
+        """Finds and returns the MenuItem matching item_id, or None if not found."""
         for item in self.menu:
             if item.item_id == item_id:
                 return item
@@ -92,7 +92,7 @@ class Cafeteria:
 
     def save_order(self, order):
         # TODO (A): add order to orders
-         """Appends a completed Order object to the orders history list."""
+        """Appends a completed Order object to the orders history list."""
         self.orders.append(order)
 
 
@@ -197,7 +197,7 @@ def test_calculate_total():
 
 def get_int(prompt, low, high):
     # TODO (C): ask for a number until valid (low-high), return int
-     while True:
+    while True:
         text = input(prompt).strip()
         if not text.isdigit():
             print("  Please enter a number.")
@@ -209,12 +209,12 @@ def get_int(prompt, low, high):
 
 def rupiah(amount):
     # TODO (C): 15000 -> "Rp15.000"
-   return "Rp" + f"{amount:,}".replace(",", ".")
+    return "Rp" + f"{amount:,}".replace(",", ".")
 
 
 def show_menu(cafeteria):
     # TODO (C): print number, name, price, stock of each item in cafeteria.menu
-     print(f"\n--- {cafeteria.name} MENU ---")
+    print(f"\n--- {cafeteria.name} MENU ---")
     for item in cafeteria.menu:
         if item.stock == 0:
             stock = "SOLD OUT"
@@ -227,7 +227,7 @@ def take_order(cafeteria):
     # TODO (C): ask name, choose items + quantity (use cafeteria.find_item, order.add_item),
     #           ask discount code (use is_valid_code), call print_receipt,
     #           then cafeteria.save_order
-        name = input("Customer name: ").strip()
+    name = input("Customer name: ").strip()
     while name == "":
         print("  Name cannot be empty.")
         name = input("Customer name: ").strip()
@@ -270,7 +270,7 @@ def take_order(cafeteria):
 
 def print_receipt(order, code):
     # TODO (C): print items, subtotal, discount, total (use calculate_total)
-       subtotal, discount, total = calculate_total(order, code)
+    subtotal, discount, total = calculate_total(order, code)
 
     print("\n========== RECEIPT ==========")
     print("Customer:", order.customer)
