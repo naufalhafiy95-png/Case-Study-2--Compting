@@ -197,34 +197,116 @@ def test_calculate_total():
 
 def get_int(prompt, low, high):
     # TODO (C): ask for a number until valid (low-high), return int
-    pass
+     while True:
+        text = input(prompt).strip()
+        if not text.isdigit():
+            print("  Please enter a number.")
+        elif int(text) < low or int(text) > high:
+            print(f"  Number must be between {low} and {high}.")
+        else:
+            return int(text)
 
 
 def rupiah(amount):
     # TODO (C): 15000 -> "Rp15.000"
-    pass
+   return "Rp" + f"{amount:,}".replace(",", ".")
 
 
 def show_menu(cafeteria):
     # TODO (C): print number, name, price, stock of each item in cafeteria.menu
-    pass
+     print(f"\n--- {cafeteria.name} MENU ---")
+    for item in cafeteria.menu:
+        if item.stock == 0:
+            stock = "SOLD OUT"
+        else:
+            stock = f"stock: {item.stock}"
+        print(f"{item.item_id}. {item.name:<15} {rupiah(item.price):>10}   {stock}")
 
 
 def take_order(cafeteria):
     # TODO (C): ask name, choose items + quantity (use cafeteria.find_item, order.add_item),
     #           ask discount code (use is_valid_code), call print_receipt,
     #           then cafeteria.save_order
-    pass
+        name = input("Customer name: ").strip()
+    while name == "":
+        print("  Name cannot be empty.")
+        name = input("Customer name: ").strip()
+
+    order = Order(name)
+
+    while True:
+        show_menu(cafeteria)
+        item_id = get_int("Choose item number (0 = done): ", 0, len(cafeteria.menu))
+        if item_id == 0:
+            break
+
+        item = cafeteria.find_item(item_id)
+        if item is None:
+            print("  Item not found.")
+            continue
+        if not item.is_available():
+            print(f"  Sorry, {item.name} is sold out.")
+            continue
+
+        # Limit the quantity to the stock left, so add_item never fails
+        quantity = get_int(f"Quantity (1-{item.stock}): ", 1, item.stock)
+        order.add_item(item, quantity)
+        print(f"  Added {quantity} x {item.name}.")
+
+    if len(order.items) == 0:
+        print("  No items chosen. Order cancelled.")
+        return
+
+    code = input("Discount code (press Enter to skip): ").strip()
+    # calculate_total raises an error for a wrong code, so replace it with ""
+    if code != "" and not is_valid_code(code):
+        print("  Invalid code, no discount applied.")
+        code = ""
+
+    print_receipt(order, code)
+    cafeteria.save_order(order)
+    print("  Order saved. Thank you!")
 
 
 def print_receipt(order, code):
     # TODO (C): print items, subtotal, discount, total (use calculate_total)
-    pass
+       subtotal, discount, total = calculate_total(order, code)
+
+    print("\n========== RECEIPT ==========")
+    print("Customer:", order.customer)
+    print("-----------------------------")
+    for item, quantity in order.items:
+        print(f"{quantity} x {item.name:<15} {rupiah(item.price * quantity):>10}")
+    print("-----------------------------")
+    print(f"Subtotal : {rupiah(subtotal)}")
+    if discount > 0:
+        print(f"Discount : -{rupiah(discount)} ({code.upper()})")
+    print(f"TOTAL    : {rupiah(total)}")
+    print("=============================")
 
 
 def main():
     # TODO (C): create Cafeteria, add menu items, loop main menu (1 show, 2 order, 0 exit)
-    pass
+    cafeteria = Cafeteria("Kantin Teknik")
+    cafeteria.add_menu_item(MenuItem(1, "Nasi Goreng", 18000, 20))
+    cafeteria.add_menu_item(MenuItem(2, "Mie Ayam", 15000, 10))
+    cafeteria.add_menu_item(MenuItem(3, "Es Teh", 5000, 30))
+    cafeteria.add_menu_item(MenuItem(4, "Pisang Goreng", 8000, 0))
+
+    while True:
+        print("\n=== CAMPUS CAFETERIA ===")
+        print("1. Show menu")
+        print("2. Place order")
+        print("0. Exit")
+        choice = get_int("Choose: ", 0, 2)
+
+        if choice == 1:
+            show_menu(cafeteria)
+        elif choice == 2:
+            take_order(cafeteria)
+        else:
+            print("Goodbye!")
+            break
 
 
 if __name__ == "__main__":
